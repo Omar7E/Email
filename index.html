@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CallPilots — Never Miss Another Job. Built for Sydney Service Businesses.</title>
+<meta name="description" content="Every missed call gets a text back in 30 seconds. CallPilots captures the lead, asks the right questions, and you get a qualified job in your dashboard. Built for Sydney tradies, salons, clinics and more.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;line-height:1.6;background:#fff}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{padding:20px 0;border-bottom:1px solid #e2e8f0}
+  .nav{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:800;font-size:22px;color:#0f172a;letter-spacing:-0.5px}
+  .logo span{color:#2563eb}
+  .nav-cta{background:#0f172a;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+
+  .hero{padding:80px 0 60px;background:linear-gradient(180deg,#f8fafc 0%,#fff 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+  .badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:20px}
+  h1{font-size:54px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;margin-bottom:20px}
+  h1 .accent{color:#2563eb}
+  .hero-sub{font-size:20px;color:#475569;margin-bottom:32px;line-height:1.5}
+  .cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+  .cta-primary{background:#2563eb;color:#fff;padding:16px 28px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;display:inline-block;border:none;cursor:pointer}
+  .cta-primary:hover{background:#1d4ed8}
+  .trust{font-size:14px;color:#64748b;display:flex;align-items:center;gap:8px}
+  .trust strong{color:#0f172a}
+
+  .hero-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(15,23,42,0.06)}
+  .phone-mock{background:#0f172a;border-radius:12px;padding:18px;color:#fff;font-family:-apple-system,sans-serif}
+  .phone-status{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .msg{padding:10px 14px;border-radius:14px;margin-bottom:8px;font-size:14px;max-width:85%}
+  .msg-out{background:#2563eb;margin-left:auto;border-bottom-right-radius:4px}
+  .msg-in{background:#1e293b;margin-right:auto;border-bottom-left-radius:4px}
+  .msg-time{font-size:11px;color:#64748b;text-align:center;margin:10px 0}
+
+  section{padding:80px 0}
+  .section-eyebrow{text-align:center;color:#2563eb;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:1.5px;margin-bottom:12px}
+  h2{font-size:40px;font-weight:800;letter-spacing:-1px;text-align:center;margin-bottom:16px;line-height:1.15}
+  .section-sub{text-align:center;color:#475569;font-size:18px;max-width:640px;margin:0 auto 56px}
+
+  .problem{background:#fef2f2}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .problem-card{background:#fff;border:1px solid #fecaca;border-radius:14px;padding:28px}
+  .problem-num{font-size:36px;font-weight:800;color:#dc2626;margin-bottom:8px}
+  .problem-card h3{font-size:18px;margin-bottom:8px}
+  .problem-card p{color:#64748b;font-size:15px}
+
+  .steps{background:#fff}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+  .step{text-align:center}
+  .step-num{width:48px;height:48px;background:#2563eb;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin:0 auto 20px}
+  .step h3{font-size:20px;margin-bottom:10px}
+  .step p{color:#64748b}
+
+  .founding{background:#0f172a;color:#fff;padding:80px 0}
+  .founding h2{color:#fff}
+  .founding .section-sub{color:#cbd5e1}
+  .founding .section-eyebrow{color:#fbbf24}
+  .perks{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:48px 0 40px;max-width:780px;margin-left:auto;margin-right:auto}
+  .perk{display:flex;gap:16px;align-items:flex-start;padding:20px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.1)}
+  .perk-icon{width:36px;height:36px;background:#fbbf24;color:#0f172a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+  .perk h4{font-size:16px;margin-bottom:4px}
+  .perk p{font-size:14px;color:#cbd5e1}
+  .spots{text-align:center;background:#fbbf24;color:#0f172a;padding:14px 24px;border-radius:10px;display:inline-block;font-weight:700;font-size:15px;margin-top:8px}
+
+  .form-section{background:#f8fafc;padding:80px 0}
+  .form-wrap{max-width:540px;margin:0 auto;background:#fff;padding:40px;border-radius:16px;border:1px solid #e2e8f0;box-shadow:0 10px 40px rgba(15,23,42,0.06)}
+  .form-wrap h3{font-size:24px;margin-bottom:8px}
+  .form-wrap .sub{color:#64748b;margin-bottom:24px;font-size:15px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
+  .field input:focus,.field select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+  .submit{width:100%;background:#2563eb;color:#fff;padding:16px;border-radius:10px;border:none;font-weight:700;font-size:16px;cursor:pointer;margin-top:8px}
+  .submit:hover{background:#1d4ed8}
+  .form-foot{text-align:center;color:#64748b;font-size:13px;margin-top:16px}
+  .success{display:none;text-align:center;padding:40px 20px}
+  .success-icon{width:64px;height:64px;background:#10b981;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px}
+
+  .faq{padding:80px 0}
+  .faq-item{border-bottom:1px solid #e2e8f0;padding:24px 0}
+  .faq-q{font-weight:700;font-size:17px;margin-bottom:8px;color:#0f172a}
+  .faq-a{color:#475569}
+
+  footer{padding:40px 0;text-align:center;color:#64748b;font-size:14px;border-top:1px solid #e2e8f0}
+
+  @media (max-width:768px){
+    h1{font-size:36px}
+    h2{font-size:30px}
+    .hero-grid,.problem-grid,.steps-grid,.perks{grid-template-columns:1fr}
+    .hero{padding:48px 0 32px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Call<span>Pilots</span></div>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">Now taking founding members — Sydney</div>
+      <h1>Never miss another <span class="accent">job</span> because you missed a call.</h1>
+      <p class="hero-sub">When you can't pick up, CallPilots texts the caller back in 30 seconds, asks what they need, and the qualified lead lands in your dashboard. Built for Sydney service businesses.</p>
+      <div class="cta-row">
+        <a href="#waitlist" class="cta-primary">Claim a founding spot →</a>
+      </div>
+      <div class="trust">⚡ First 20 members lock in <strong>$19.50/mo for life</strong></div>
+    </div>
+    <div class="hero-card">
+      <div class="phone-mock">
+        <div class="phone-status">Missed call from +61 4XX XXX 123 · 2:47pm</div>
+        <div class="msg msg-out">Hey! Sorry we missed your call, it's Bondi Plumbing. What's the job you need help with?</div>
+        <div class="msg msg-in">Burst pipe under my kitchen sink</div>
+        <div class="msg msg-out">Got it. What suburb are you in?</div>
+        <div class="msg msg-in">Coogee</div>
+        <div class="msg msg-out">And your name?</div>
+        <div class="msg msg-in">Sarah</div>
+        <div class="msg msg-out">Is this urgent (same day) or can it wait?</div>
+        <div class="msg msg-in">Urgent! Water everywhere</div>
+        <div class="msg-time">— Lead captured in 47 seconds —</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="container">
+    <div class="section-eyebrow">The problem</div>
+    <h2>You're losing real money every week.</h2>
+    <p class="section-sub">Service business owners miss calls constantly. Most callers don't leave voicemails — they just call the next business on Google.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-num">62%</div>
+        <h3>of callers won't leave a voicemail</h3>
+        <p>They hang up and try the next number. You never even knew they called.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">$400+</div>
+        <h3>average value of a missed job</h3>
+        <p>One missed call a week is $20,000+ a year walking out the door.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">30 sec</div>
+        <h3>is all the window you have</h3>
+        <p>After 30 seconds, the caller has moved on. Response speed is everything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <div class="section-eyebrow">How it works</div>
+    <h2>Set it once. Captures leads forever.</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>You miss a call</h3>
+        <p>Forward your missed calls to your CallPilots number. Takes 60 seconds to set up in your phone.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We text them back</h3>
+        <p>Within 30 seconds, the caller gets an SMS asking what they need, where they are, and how urgent it is.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>You see the lead</h3>
+        <p>Qualified leads appear in your dashboard, ranked by urgency. Tap to call back when you're free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="founding">
+  <div class="container">
+    <div class="section-eyebrow">Founding 20 offer</div>
+    <h2>Get in early. Pay less. Forever.</h2>
+    <p class="section-sub">The first 20 Sydney service businesses on the waitlist get the founding deal. Real pricing, real perks, no catch.</p>
+    <div class="perks">
+      <div class="perk">
+        <div class="perk-icon">$</div>
+        <div>
+          <h4>$19.50/mo for life</h4>
+          <p>50% off the Solo plan. Locked in forever, never rises.</p>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">60</div>
+        <div>
+          <h4>Free 60-day pilot</h4>
+          <p>Use it free for 2 months from launch. Zero risk.</p>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">📱</div>
+        <div>
+          <h4>Direct line to the founder</h4>
+          <p>Text me directly. Your feedback shapes the product.</p>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">★</div>
+        <div>
+          <h4>Launch partner credit</h4>
+          <p>Your business listed as a founding partner on the site.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center"><div class="spots">⚡ 20 founding spots — claim yours</div></div>
+  </div>
+</section>
+
+<section class="form-section" id="waitlist">
+  <div class="container">
+    <div class="form-wrap">
+      <div id="form-view">
+        <h3>Join the waitlist</h3>
+        <p class="sub">Takes 30 seconds. We'll email you when we launch and confirm if your founding spot is reserved.</p>
+        <form onsubmit="event.preventDefault();document.getElementById('form-view').style.display='none';document.getElementById('success-view').style.display='block';">
+          <div class="field">
+            <label>Your name</label>
+            <input type="text" required placeholder="Sarah Mitchell">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" required placeholder="sarah@bondiplumbing.com.au">
+          </div>
+          <div class="field">
+            <label>Business name</label>
+            <input type="text" required placeholder="Bondi Plumbing Services">
+          </div>
+          <div class="field">
+            <label>Industry</label>
+            <select required>
+              <option value="">Select one...</option>
+              <option>Trades (plumbing, electrical, HVAC, etc.)</option>
+              <option>Home services (cleaning, pest, removalists)</option>
+              <option>Beauty & salons</option>
+              <option>Health & wellness (physio, chiro, GP)</option>
+              <option>Legal (solicitor, conveyancer)</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Sydney suburb</label>
+            <input type="text" required placeholder="Bondi">
+          </div>
+          <div class="field">
+            <label>Mobile (so we can text you when we launch)</label>
+            <input type="tel" required placeholder="+61 4XX XXX XXX">
+          </div>
+          <button type="submit" class="submit">Reserve my founding spot →</button>
+          <p class="form-foot">No credit card. No spam. You can leave the waitlist anytime.</p>
+        </form>
+      </div>
+      <div id="success-view" class="success">
+        <div class="success-icon">✓</div>
+        <h3>You're on the list.</h3>
+        <p class="sub" style="margin-top:8px">We'll email you within 24 hours to confirm your founding spot and book a 15-min call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container" style="max-width:760px">
+    <div class="section-eyebrow">Questions</div>
+    <h2>The honest answers.</h2>
+    <div style="margin-top:40px">
+      <div class="faq-item">
+        <div class="faq-q">When does CallPilots actually launch?</div>
+        <div class="faq-a">We're in build right now. Founding members get first access. We'll email you the exact date as soon as it's locked.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need a new phone or number?</div>
+        <div class="faq-a">No. We give you a local Sydney number that your missed calls forward to. Your main business number stays the same.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does the caller see?</div>
+        <div class="faq-a">A friendly text from your business name within 30 seconds: "Hey, sorry we missed your call — it's Bondi Plumbing. What's the job you need help with?" — then a short 4-question conversation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Will it work with my existing setup?</div>
+        <div class="faq-a">Yes. It uses standard call forwarding that every iPhone and Android supports. 60 seconds to set up.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the catch with the founding offer?</div>
+        <div class="faq-a">Honestly, none. We want 20 real Sydney businesses using it from day one so the product evolves with real feedback. The trade is: you get in cheap, we get real customers and feedback. That's it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I don't like it after the 60-day pilot?</div>
+        <div class="faq-a">Cancel. No questions. Your founding price is reserved if you ever want to come back.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="margin-bottom:8px">Call<span>Pilots</span></div>
+    <p>Built in Sydney, for Sydney service businesses. © 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
